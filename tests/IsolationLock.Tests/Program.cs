@@ -19,10 +19,11 @@ internal static class Program
         Run("Duplicate registration is reference counted", DuplicateRegistrationIsReferenceCounted);
         Run("Snapshot is sorted and independent", SnapshotIsSortedAndIndependent);
         Run("Asset source has independent symbols and grid offset", AssetSourceHasIndependentSymbolsAndGridOffset);
+        Run("Chinese localization matches config contract", ChineseLocalizationMatchesConfigContract);
         Run("Concurrent readers see valid snapshots", ConcurrentReadersSeeValidSnapshots);
 
         Console.WriteLine(failures == 0
-            ? "All 10 IsolationLock tests passed."
+            ? "All 11 IsolationLock tests passed."
             : $"{failures} IsolationLock core test(s) failed.");
         return failures == 0 ? 0 : 1;
     }
@@ -139,6 +140,35 @@ internal static class Program
         }
 
         throw new DirectoryNotFoundException("Could not locate IsolationLock.slnx");
+    }
+
+    private static void ChineseLocalizationMatchesConfigContract()
+    {
+        string chinese = File.ReadAllText(ProjectFile("mod/translations/zh.po"));
+        var expected = new Dictionary<string, string>
+        {
+            ["IsolationLockMod.IsolationLockConfig.DisplayName"] = "隔离锁",
+            ["IsolationLockMod.IsolationLockConfig.Description"] = "一道可见边界，用于禁止复制人进入指定格。",
+            ["IsolationLockMod.IsolationLockConfig.Effect"] = "立即放置一个零成本的单格禁入区。普通和仿生复制人无法进入或在其中工作；机器、小动物、管线和环境模拟保持正常。",
+            ["IsolationLockMod.IsolationLockConfig.FreeInstantBuild"] = "免费即时建造！",
+            ["IsolationLockMod.IsolationLockConfig.RemoveName"] = "移除隔离锁",
+            ["IsolationLockMod.IsolationLockConfig.RemoveTooltip"] = "立即移除此隔离锁",
+            ["IsolationLockMod.IsolationLockConfig.FilterName"] = "隔离锁"
+        };
+
+        foreach ((string context, string translation) in expected)
+        {
+            AssertContains($"msgctxt \"{context}\"", chinese);
+            AssertContains($"msgstr \"{translation}\"", chinese);
+        }
+
+        AssertFalse(chinese.Contains("IsolationLockMod.STRINGS", StringComparison.Ordinal));
+    }
+
+    private static void AssertContains(string expected, string actual)
+    {
+        if (!actual.Contains(expected, StringComparison.Ordinal))
+            throw new InvalidOperationException($"Expected text was missing: {expected}");
     }
 
     private static void ConcurrentReadersSeeValidSnapshots()
