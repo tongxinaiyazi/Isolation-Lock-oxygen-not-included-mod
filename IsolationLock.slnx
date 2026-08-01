@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/IsolationLock.Core/IsolationLock.Core.csproj" />
+  <Project Path="src/IsolationLock/IsolationLock.csproj" />
+  <Project Path="tests/IsolationLock.Tests/IsolationLock.Tests.csproj" />
+</Solution>

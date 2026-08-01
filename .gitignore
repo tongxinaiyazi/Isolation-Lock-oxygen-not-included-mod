@@ -3,8 +3,8 @@ obj/
 .vs/
 .idea/
 TestResults/
+build/
 dist/*.zip
 *.user
 *.suo
 Player.log
-

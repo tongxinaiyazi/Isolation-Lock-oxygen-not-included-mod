@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Isolation Lock 0.1.0\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Application: Oxygen Not Included\n"
+"POT Version: 2.0\n"
+
+#. IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.NAME
+msgctxt "IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.NAME"
+msgid "Isolation Lock"
+msgstr "隔离锁"
+
+#. IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.DESC
+msgctxt "IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.DESC"
+msgid "A visible boundary that reserves a cell from Duplicant access."
+msgstr "一道可见边界，用于禁止复制人进入指定格。"
+
+#. IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.EFFECT
+msgctxt "IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.EFFECT"
+msgid "Immediately places a zero-cost one-cell exclusion zone. Duplicants and Bionic Duplicants cannot enter or work inside it, while machines, critters, conduits and simulation continue normally."
+msgstr "立即放置一个零成本的单格禁入区。普通和仿生复制人无法进入或在其中工作；机器、小动物、管线和环境模拟保持正常。"
+
+#. IsolationLockMod.STRINGS.UI.USERMENUACTIONS.REMOVEISOLATIONLOCK.NAME
+msgctxt "IsolationLockMod.STRINGS.UI.USERMENUACTIONS.REMOVEISOLATIONLOCK.NAME"
+msgid "Remove Isolation Lock"
+msgstr "移除隔离锁"
+
+#. IsolationLockMod.STRINGS.UI.USERMENUACTIONS.REMOVEISOLATIONLOCK.TOOLTIP
+msgctxt "IsolationLockMod.STRINGS.UI.USERMENUACTIONS.REMOVEISOLATIONLOCK.TOOLTIP"
+msgid "Instantly remove this Isolation Lock"
+msgstr "立即移除此隔离锁"
+
+#. IsolationLockMod.STRINGS.UI.TOOLS.FILTERLAYERS.ISOLATIONLOCK
+msgctxt "IsolationLockMod.STRINGS.UI.TOOLS.FILTERLAYERS.ISOLATIONLOCK"
+msgid "Isolation Lock"
+msgstr "隔离锁"

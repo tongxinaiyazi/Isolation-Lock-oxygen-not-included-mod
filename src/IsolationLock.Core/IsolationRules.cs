@@ -35,4 +35,3 @@ public static class IsolationRules
         return false;
     }
 }
-

@@ -1,0 +1,3 @@
+title: "Isolation Lock / 隔离锁"
+description: "A free instant-build 1x1 exclusion marker that blocks Duplicant access and work without changing cell simulation. / 免费、即时建造的 1×1 复制人隔离区域，不改变格子环境模拟。"
+staticID: "IsolationLock"

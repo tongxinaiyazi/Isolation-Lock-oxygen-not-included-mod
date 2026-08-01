@@ -11,14 +11,16 @@ internal static class Program
     {
         Run("Duplicant cannot enter a locked cell", DuplicantCannotEnterLockedCell);
         Run("Duplicant can leave a locked cell", DuplicantCanLeaveLockedCell);
+        Run("Duplicant can continue escaping through a locked area", DuplicantCanContinueEscapingThroughLockedArea);
         Run("Non-duplicant can enter a locked cell", NonDuplicantCanEnterLockedCell);
         Run("Unlocked traversal remains allowed", UnlockedTraversalRemainsAllowed);
         Run("Footprint intersection detects any locked cell", FootprintIntersectionDetectsAnyLockedCell);
         Run("Duplicate registration is reference counted", DuplicateRegistrationIsReferenceCounted);
+        Run("Snapshot is sorted and independent", SnapshotIsSortedAndIndependent);
         Run("Concurrent readers see valid snapshots", ConcurrentReadersSeeValidSnapshots);
 
         Console.WriteLine(failures == 0
-            ? "All 7 IsolationLock core tests passed."
+            ? "All 9 IsolationLock core tests passed."
             : $"{failures} IsolationLock core test(s) failed.");
         return failures == 0 ? 0 : 1;
     }
@@ -34,6 +36,14 @@ internal static class Program
     {
         var locks = new LockCellSet();
         locks.Register(42);
+        AssertTrue(IsolationRules.CanTraverse(true, 42, 43, locks.Contains));
+    }
+
+    private static void DuplicantCanContinueEscapingThroughLockedArea()
+    {
+        var locks = new LockCellSet();
+        locks.Register(42);
+        locks.Register(43);
         AssertTrue(IsolationRules.CanTraverse(true, 42, 43, locks.Contains));
     }
 
@@ -68,6 +78,23 @@ internal static class Program
         locks.Unregister(7);
         AssertFalse(locks.Contains(7));
         AssertEqual(0, locks.Count);
+    }
+
+    private static void SnapshotIsSortedAndIndependent()
+    {
+        var locks = new LockCellSet();
+        locks.Register(9);
+        locks.Register(2);
+        locks.Register(7);
+
+        int[] snapshot = locks.CopySnapshot();
+        AssertEqual(2, snapshot[0]);
+        AssertEqual(7, snapshot[1]);
+        AssertEqual(9, snapshot[2]);
+
+        snapshot[0] = 999;
+        AssertTrue(locks.Contains(2));
+        AssertFalse(locks.Contains(999));
     }
 
     private static void ConcurrentReadersSeeValidSnapshots()
@@ -119,4 +146,3 @@ internal static class Program
             throw new InvalidOperationException($"Expected {expected}, got {actual}.");
     }
 }
-
