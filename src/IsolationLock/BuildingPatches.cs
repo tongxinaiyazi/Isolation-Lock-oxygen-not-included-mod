@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
@@ -12,9 +10,7 @@ namespace IsolationLockMod
     {
         private static void Prefix()
         {
-            Localization.RegisterForTranslation(typeof(STRINGS));
-            LocString.CreateLocStringKeys(typeof(STRINGS), null);
-            LoadCurrentTranslation();
+            IsolationLockLocalization.Register();
 
             ModUtil.AddBuildingToPlanScreen(
                 "Base",
@@ -22,25 +18,6 @@ namespace IsolationLockMod
                 "ladders",
                 "Ladder",
                 ModUtil.BuildingOrdering.After);
-        }
-
-        private static void LoadCurrentTranslation()
-        {
-            Localization.Locale locale = Localization.GetLocale();
-            if (locale == null || string.IsNullOrEmpty(locale.Code))
-                return;
-
-            string assemblyDirectory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-            if (string.IsNullOrEmpty(assemblyDirectory))
-                return;
-
-            int archivedIndex = assemblyDirectory.IndexOf("archived_versions", StringComparison.OrdinalIgnoreCase);
-            if (archivedIndex >= 0)
-                assemblyDirectory = assemblyDirectory.Substring(0, archivedIndex).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-
-            string path = Path.Combine(assemblyDirectory, "translations", locale.Code + ".po");
-            if (File.Exists(path))
-                Localization.OverloadStrings(Localization.LoadStringsFile(path, false));
         }
     }
 
@@ -98,6 +75,25 @@ namespace IsolationLockMod
         {
             if (def != null && def.name == IsolationLockConfig.Id)
                 __instance.materialSelectionPanel.gameObject.SetActive(false);
+        }
+    }
+
+    [HarmonyPatch(
+        typeof(ResourceRemainingDisplayScreen),
+        nameof(ResourceRemainingDisplayScreen.GetString))]
+    internal static class ResourceRemainingDisplayScreenGetStringPatch
+    {
+        private static void Postfix(ref string __result)
+        {
+            BuildTool buildTool = BuildTool.Instance;
+            if (buildTool == null)
+                return;
+
+            BuildToolHoverTextCard hoverCard =
+                buildTool.GetComponent<BuildToolHoverTextCard>();
+            BuildingDef def = hoverCard == null ? null : hoverCard.currentDef;
+            if (def != null && def.name == IsolationLockConfig.Id)
+                __result = IsolationLockConfig.FreeInstantBuild;
         }
     }
 

@@ -37,13 +37,13 @@ namespace IsolationLockMod
 
             var button = new KIconButtonMenu.ButtonInfo(
                 "action_deconstruct",
-                STRINGS.UI.USERMENUACTIONS.REMOVEISOLATIONLOCK.NAME,
+                IsolationLockConfig.RemoveName,
                 Remove,
                 global::Action.NumActions,
                 null,
                 null,
                 null,
-                STRINGS.UI.USERMENUACTIONS.REMOVEISOLATIONLOCK.TOOLTIP);
+                IsolationLockConfig.RemoveTooltip);
             Game.Instance.userMenu.AddButton(gameObject, button, 0f);
         }
     }

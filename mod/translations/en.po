@@ -8,32 +8,37 @@ msgstr ""
 "Application: Oxygen Not Included\n"
 "POT Version: 2.0\n"
 
-#. IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.NAME
-msgctxt "IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.NAME"
+#. IsolationLockMod.IsolationLockConfig.DisplayName
+msgctxt "IsolationLockMod.IsolationLockConfig.DisplayName"
 msgid "Isolation Lock"
 msgstr "Isolation Lock"
 
-#. IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.DESC
-msgctxt "IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.DESC"
+#. IsolationLockMod.IsolationLockConfig.Description
+msgctxt "IsolationLockMod.IsolationLockConfig.Description"
 msgid "A visible boundary that reserves a cell from Duplicant access."
 msgstr "A visible boundary that reserves a cell from Duplicant access."
 
-#. IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.EFFECT
-msgctxt "IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.EFFECT"
+#. IsolationLockMod.IsolationLockConfig.Effect
+msgctxt "IsolationLockMod.IsolationLockConfig.Effect"
 msgid "Immediately places a zero-cost one-cell exclusion zone. Duplicants and Bionic Duplicants cannot enter or work inside it, while machines, critters, conduits and simulation continue normally."
 msgstr "Immediately places a zero-cost one-cell exclusion zone. Duplicants and Bionic Duplicants cannot enter or work inside it, while machines, critters, conduits and simulation continue normally."
 
-#. IsolationLockMod.STRINGS.UI.USERMENUACTIONS.REMOVEISOLATIONLOCK.NAME
-msgctxt "IsolationLockMod.STRINGS.UI.USERMENUACTIONS.REMOVEISOLATIONLOCK.NAME"
+#. IsolationLockMod.IsolationLockConfig.FreeInstantBuild
+msgctxt "IsolationLockMod.IsolationLockConfig.FreeInstantBuild"
+msgid "Free instant build!"
+msgstr "Free instant build!"
+
+#. IsolationLockMod.IsolationLockConfig.RemoveName
+msgctxt "IsolationLockMod.IsolationLockConfig.RemoveName"
 msgid "Remove Isolation Lock"
 msgstr "Remove Isolation Lock"
 
-#. IsolationLockMod.STRINGS.UI.USERMENUACTIONS.REMOVEISOLATIONLOCK.TOOLTIP
-msgctxt "IsolationLockMod.STRINGS.UI.USERMENUACTIONS.REMOVEISOLATIONLOCK.TOOLTIP"
+#. IsolationLockMod.IsolationLockConfig.RemoveTooltip
+msgctxt "IsolationLockMod.IsolationLockConfig.RemoveTooltip"
 msgid "Instantly remove this Isolation Lock"
 msgstr "Instantly remove this Isolation Lock"
 
-#. IsolationLockMod.STRINGS.UI.TOOLS.FILTERLAYERS.ISOLATIONLOCK
-msgctxt "IsolationLockMod.STRINGS.UI.TOOLS.FILTERLAYERS.ISOLATIONLOCK"
+#. IsolationLockMod.IsolationLockConfig.FilterName
+msgctxt "IsolationLockMod.IsolationLockConfig.FilterName"
 msgid "Isolation Lock"
 msgstr "Isolation Lock"

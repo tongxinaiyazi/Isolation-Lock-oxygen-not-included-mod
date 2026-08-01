@@ -8,32 +8,37 @@ msgstr ""
 "Application: Oxygen Not Included\n"
 "POT Version: 2.0\n"
 
-#. IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.NAME
-msgctxt "IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.NAME"
+#. IsolationLockMod.IsolationLockConfig.DisplayName
+msgctxt "IsolationLockMod.IsolationLockConfig.DisplayName"
 msgid "Isolation Lock"
 msgstr "隔离锁"
 
-#. IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.DESC
-msgctxt "IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.DESC"
+#. IsolationLockMod.IsolationLockConfig.Description
+msgctxt "IsolationLockMod.IsolationLockConfig.Description"
 msgid "A visible boundary that reserves a cell from Duplicant access."
 msgstr "一道可见边界，用于禁止复制人进入指定格。"
 
-#. IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.EFFECT
-msgctxt "IsolationLockMod.STRINGS.BUILDINGS.PREFABS.ISOLATIONLOCKBUILDING.EFFECT"
+#. IsolationLockMod.IsolationLockConfig.Effect
+msgctxt "IsolationLockMod.IsolationLockConfig.Effect"
 msgid "Immediately places a zero-cost one-cell exclusion zone. Duplicants and Bionic Duplicants cannot enter or work inside it, while machines, critters, conduits and simulation continue normally."
 msgstr "立即放置一个零成本的单格禁入区。普通和仿生复制人无法进入或在其中工作；机器、小动物、管线和环境模拟保持正常。"
 
-#. IsolationLockMod.STRINGS.UI.USERMENUACTIONS.REMOVEISOLATIONLOCK.NAME
-msgctxt "IsolationLockMod.STRINGS.UI.USERMENUACTIONS.REMOVEISOLATIONLOCK.NAME"
+#. IsolationLockMod.IsolationLockConfig.FreeInstantBuild
+msgctxt "IsolationLockMod.IsolationLockConfig.FreeInstantBuild"
+msgid "Free instant build!"
+msgstr "免费即时建造！"
+
+#. IsolationLockMod.IsolationLockConfig.RemoveName
+msgctxt "IsolationLockMod.IsolationLockConfig.RemoveName"
 msgid "Remove Isolation Lock"
 msgstr "移除隔离锁"
 
-#. IsolationLockMod.STRINGS.UI.USERMENUACTIONS.REMOVEISOLATIONLOCK.TOOLTIP
-msgctxt "IsolationLockMod.STRINGS.UI.USERMENUACTIONS.REMOVEISOLATIONLOCK.TOOLTIP"
+#. IsolationLockMod.IsolationLockConfig.RemoveTooltip
+msgctxt "IsolationLockMod.IsolationLockConfig.RemoveTooltip"
 msgid "Instantly remove this Isolation Lock"
 msgstr "立即移除此隔离锁"
 
-#. IsolationLockMod.STRINGS.UI.TOOLS.FILTERLAYERS.ISOLATIONLOCK
-msgctxt "IsolationLockMod.STRINGS.UI.TOOLS.FILTERLAYERS.ISOLATIONLOCK"
+#. IsolationLockMod.IsolationLockConfig.FilterName
+msgctxt "IsolationLockMod.IsolationLockConfig.FilterName"
 msgid "Isolation Lock"
 msgstr "隔离锁"

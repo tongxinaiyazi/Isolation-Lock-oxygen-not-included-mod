@@ -9,6 +9,14 @@ namespace IsolationLockMod
         public const string Anim = "isolockx_kanim";
         public const string FilterLayer = "ISOLATIONLOCK";
 
+        public static LocString DisplayName = "Isolation Lock";
+        public static LocString Description = "A visible boundary that reserves a cell from Duplicant access.";
+        public static LocString Effect = "Immediately places a zero-cost one-cell exclusion zone. Duplicants and Bionic Duplicants cannot enter or work inside it, while machines, critters, conduits and simulation continue normally.";
+        public static LocString FreeInstantBuild = "Free instant build!";
+        public static LocString RemoveName = "Remove Isolation Lock";
+        public static LocString RemoveTooltip = "Instantly remove this Isolation Lock";
+        public static LocString FilterName = "Isolation Lock";
+
         public override BuildingDef CreateBuildingDef()
         {
             BuildingDef def = BuildingTemplates.CreateBuildingDef(
