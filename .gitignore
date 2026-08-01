@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+.idea/
+TestResults/
+dist/*.zip
+*.user
+*.suo
+Player.log
+
