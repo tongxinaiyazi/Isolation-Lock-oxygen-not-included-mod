@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Xml.Linq;
 using IsolationLockMod.Core;
 
 namespace IsolationLockMod.Tests;
@@ -17,10 +18,11 @@ internal static class Program
         Run("Footprint intersection detects any locked cell", FootprintIntersectionDetectsAnyLockedCell);
         Run("Duplicate registration is reference counted", DuplicateRegistrationIsReferenceCounted);
         Run("Snapshot is sorted and independent", SnapshotIsSortedAndIndependent);
+        Run("Asset source has independent symbols and grid offset", AssetSourceHasIndependentSymbolsAndGridOffset);
         Run("Concurrent readers see valid snapshots", ConcurrentReadersSeeValidSnapshots);
 
         Console.WriteLine(failures == 0
-            ? "All 9 IsolationLock core tests passed."
+            ? "All 10 IsolationLock tests passed."
             : $"{failures} IsolationLock core test(s) failed.");
         return failures == 0 ? 0 : 1;
     }
@@ -95,6 +97,48 @@ internal static class Program
         snapshot[0] = 999;
         AssertTrue(locks.Contains(2));
         AssertFalse(locks.Contains(999));
+    }
+
+    private static void AssetSourceHasIndependentSymbolsAndGridOffset()
+    {
+        XDocument document = XDocument.Load(ProjectFile("assets/source/isolockx.scml"));
+        Dictionary<string, string> files = document
+            .Descendants("file")
+            .ToDictionary(
+                file => (string)file.Attribute("id")!,
+                file => (string)file.Attribute("name")!);
+
+        AssertEqual("isolockx_0.png", files["0"]);
+        AssertEqual("place_0.png", files.GetValueOrDefault("1", "<missing>"));
+        AssertEqual("ui_0.png", files.GetValueOrDefault("2", "<missing>"));
+
+        Dictionary<string, XElement> animations = document
+            .Descendants("animation")
+            .ToDictionary(animation => (string)animation.Attribute("name")!);
+        AssertAnimationObject(animations["off"], "0", "-25");
+        AssertAnimationObject(animations["on"], "0", "-25");
+        AssertAnimationObject(animations["place"], "1", "-25");
+        AssertAnimationObject(animations["ui"], "2", "0");
+    }
+
+    private static void AssertAnimationObject(XElement animation, string fileId, string y)
+    {
+        XElement element = animation.Descendants("object").Single();
+        AssertEqual(fileId, (string)element.Attribute("file")!);
+        AssertEqual(y, (string)element.Attribute("y")!);
+    }
+
+    private static string ProjectFile(string relativePath)
+    {
+        DirectoryInfo? directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory != null)
+        {
+            if (File.Exists(Path.Combine(directory.FullName, "IsolationLock.slnx")))
+                return Path.Combine(directory.FullName, relativePath);
+            directory = directory.Parent;
+        }
+
+        throw new DirectoryNotFoundException("Could not locate IsolationLock.slnx");
     }
 
     private static void ConcurrentReadersSeeValidSnapshots()
