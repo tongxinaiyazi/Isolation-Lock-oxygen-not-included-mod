@@ -34,8 +34,10 @@ Follow the Scaffolds resource and localization conventions without adding PLib.
   menu rendering: `isolockx`, `place`, and `ui`.
 - `off` and `on` use the world symbol. `place` uses the placement symbol. `ui`
   uses the `ui` symbol so ONI can resolve a real menu icon.
-- Apply a 50-source-pixel upward offset only to the world and placement
-  animations. Keep the `ui` animation independently centered.
+- Apply a 50-KAnim-unit (half-cell) upward offset only to the world and
+  placement animations. Because kanimal-SE doubles SCML translations and
+  inverts Y, this is represented as `y="-25"` in SCML. Keep the `ui` animation
+  independently centered.
 - Regenerate and validate `isolockx_build.bytes`, `isolockx_anim.bytes`, and the
   atlas. The dump must contain a `ui` symbol and the expected animation names.
 
