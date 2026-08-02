@@ -81,7 +81,7 @@
 
 - [ ] **Step 5: Add a Harmony postfix for the `Tag[]` edible candidate overload. Preserve a false vanilla result; when true, set it false only if `destination` has `MinionIdentity` and the candidate `Pickupable.GetCell()` is locked.**
 
-- [ ] **Step 6: Extend `IsolationLockRegistry.ChoreIntersectsLockedCell` so an active `EatChore` resolves its Duplicant master's `RationMonitor.Instance.GetEdible()` and treats the edible's cell as the work target.**
+- [ ] **Step 6: Extend `IsolationLockRegistry.ChoreIntersectsLockedCell` so active `EatChore` and `BingeEatChore` instances resolve their selected `Edible` and treat the edible's cell as the work target.**
 
 - [ ] **Step 7: Run all console tests and the Release build; verify all tests pass and the build has zero warnings and zero errors.**
 

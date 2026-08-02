@@ -94,6 +94,13 @@ namespace IsolationLockMod
                     return true;
             }
 
+            if (chore is BingeEatChore bingeEatChore && bingeEatChore.smi != null)
+            {
+                Edible edible = bingeEatChore.smi.sm.ediblesource.Get<Edible>(bingeEatChore.smi);
+                if (edible != null && TargetIntersectsLockedCell(edible.gameObject))
+                    return true;
+            }
+
             FetchChore fetch = chore as FetchChore;
             if (fetch != null && fetch.fetchTarget != null && TargetIntersectsLockedCell(fetch.fetchTarget.gameObject))
                 return true;

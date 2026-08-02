@@ -24,11 +24,12 @@ internal static class Program
         Run("Asset source has independent symbols and grid offset", AssetSourceHasIndependentSymbolsAndGridOffset);
         Run("Building remains selectable", BuildingRemainsSelectable);
         Run("Food access covers edible candidates and active eating chores", FoodAccessCoversCandidatesAndActiveEatingChores);
+        Run("Active binge eating targets are stopped", ActiveBingeEatingTargetsAreStopped);
         Run("Chinese localization matches config contract", ChineseLocalizationMatchesConfigContract);
         Run("Concurrent readers see valid snapshots", ConcurrentReadersSeeValidSnapshots);
 
         Console.WriteLine(failures == 0
-            ? "All 16 IsolationLock tests passed."
+            ? "All 17 IsolationLock tests passed."
             : $"{failures} IsolationLock core test(s) failed.");
         return failures == 0 ? 0 : 1;
     }
@@ -183,6 +184,12 @@ internal static class Program
         AssertContains("destination.GetComponent<MinionIdentity>()", workPatches);
         AssertContains("chore is EatChore", registry);
         AssertContains("GetSMI<RationMonitor.Instance>()", registry);
+    }
+
+    private static void ActiveBingeEatingTargetsAreStopped()
+    {
+        string registry = File.ReadAllText(ProjectFile("src/IsolationLock/IsolationLockRegistry.cs"));
+        AssertContains("chore is BingeEatChore", registry);
     }
 
     private static void ChineseLocalizationMatchesConfigContract()
