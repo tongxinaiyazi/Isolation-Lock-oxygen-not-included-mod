@@ -65,7 +65,7 @@ dotnet build .\src\IsolationLock\IsolationLock.csproj -c Release
 默认安装位置：
 
 ```text
-C:\Users\ASUS\Documents\Klei\OxygenNotIncluded\mods\Dev\IsolationLock
+%USERPROFILE%\Documents\Klei\OxygenNotIncluded\mods\Dev\IsolationLock
 ```
 
 在游戏 Mod 列表启用 `Isolation Lock / 隔离锁` 并重启。建议在沙盒存档检查：
