@@ -142,9 +142,9 @@ internal static class Program
         Dictionary<string, XElement> animations = document
             .Descendants("animation")
             .ToDictionary(animation => (string)animation.Attribute("name")!);
-        AssertAnimationObject(animations["off"], "0", "25");
-        AssertAnimationObject(animations["on"], "0", "25");
-        AssertAnimationObject(animations["place"], "1", "25");
+        AssertAnimationObject(animations["off"], "0", "37.5");
+        AssertAnimationObject(animations["on"], "0", "37.5");
+        AssertAnimationObject(animations["place"], "1", "37.5");
         AssertAnimationObject(animations["ui"], "2", "0");
     }
 
