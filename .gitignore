@@ -8,3 +8,4 @@ dist/*.zip
 *.user
 *.suo
 Player.log
+/tools/gh-portable/
