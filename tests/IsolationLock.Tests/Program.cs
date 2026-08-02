@@ -19,11 +19,12 @@ internal static class Program
         Run("Duplicate registration is reference counted", DuplicateRegistrationIsReferenceCounted);
         Run("Snapshot is sorted and independent", SnapshotIsSortedAndIndependent);
         Run("Asset source has independent symbols and grid offset", AssetSourceHasIndependentSymbolsAndGridOffset);
+        Run("Building remains selectable", BuildingRemainsSelectable);
         Run("Chinese localization matches config contract", ChineseLocalizationMatchesConfigContract);
         Run("Concurrent readers see valid snapshots", ConcurrentReadersSeeValidSnapshots);
 
         Console.WriteLine(failures == 0
-            ? "All 11 IsolationLock tests passed."
+            ? "All 12 IsolationLock tests passed."
             : $"{failures} IsolationLock core test(s) failed.");
         return failures == 0 ? 0 : 1;
     }
@@ -140,6 +141,12 @@ internal static class Program
         }
 
         throw new DirectoryNotFoundException("Could not locate IsolationLock.slnx");
+    }
+
+    private static void BuildingRemainsSelectable()
+    {
+        string config = File.ReadAllText(ProjectFile("src/IsolationLock/IsolationLockConfig.cs"));
+        AssertFalse(config.Contains("IsSelectable = false", StringComparison.Ordinal));
     }
 
     private static void ChineseLocalizationMatchesConfigContract()

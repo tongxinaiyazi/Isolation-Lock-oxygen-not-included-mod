@@ -71,9 +71,6 @@ namespace IsolationLockMod
 
         public override void DoPostConfigureComplete(GameObject go)
         {
-            KSelectable selectable = go.GetComponent<KSelectable>();
-            if (selectable != null)
-                selectable.IsSelectable = false;
         }
     }
 }
