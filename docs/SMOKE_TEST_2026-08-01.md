@@ -30,8 +30,7 @@ Installed DLC context: Spaced Out (`EXPANSION1_ID`)
   `[IsolationLock] 0.1.0 loaded`, and `-- MAIN MENU --`.
 - No error, exception, missing-resource, invalid-resource, or Harmony failure
   associated with `IsolationLock` or `isolockx` was found in that run.
-- The Release, Dev-install, and Workshop ZIP DLL SHA-256 values all matched:
-  `97B7CF82FD535634788439E8B0F651E08BCD49DBD4507525EBDA6D617095D29B`.
+- The Release, Dev-install, and Workshop ZIP DLL SHA-256 values all matched.
 - The Workshop ZIP contains 15 entries and no bundled game/runtime assemblies.
 
 ## Manual sandbox checks still required
