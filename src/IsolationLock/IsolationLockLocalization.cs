@@ -27,8 +27,11 @@ namespace IsolationLockMod
                 PrefabRoot + "EFFECT",
                 IsolationLockConfig.Effect);
             global::Strings.Add(
-                "STRINGS.UI.TOOLS.FILTERLAYERS.ISOLATIONLOCK",
+                "STRINGS.UI.TOOLS.FILTERLAYERS.ISOLATIONLOCK.NAME",
                 IsolationLockConfig.FilterName);
+            global::Strings.Add(
+                "STRINGS.UI.TOOLS.FILTERLAYERS.ISOLATIONLOCK.TOOLTIP",
+                IsolationLockConfig.FilterTooltip);
         }
 
         private static void LoadCurrentTranslation()

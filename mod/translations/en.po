@@ -42,3 +42,8 @@ msgstr "Instantly remove this Isolation Lock"
 msgctxt "IsolationLockMod.IsolationLockConfig.FilterName"
 msgid "Isolation Lock"
 msgstr "Isolation Lock"
+
+#. IsolationLockMod.IsolationLockConfig.FilterTooltip
+msgctxt "IsolationLockMod.IsolationLockConfig.FilterTooltip"
+msgid "Deconstruct Isolation Locks only"
+msgstr "Deconstruct Isolation Locks only"

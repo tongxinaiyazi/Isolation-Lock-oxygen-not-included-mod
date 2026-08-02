@@ -42,3 +42,8 @@ msgstr "立即移除此隔离锁"
 msgctxt "IsolationLockMod.IsolationLockConfig.FilterName"
 msgid "Isolation Lock"
 msgstr "隔离锁"
+
+#. IsolationLockMod.IsolationLockConfig.FilterTooltip
+msgctxt "IsolationLockMod.IsolationLockConfig.FilterTooltip"
+msgid "Deconstruct Isolation Locks only"
+msgstr "仅拆除隔离锁"

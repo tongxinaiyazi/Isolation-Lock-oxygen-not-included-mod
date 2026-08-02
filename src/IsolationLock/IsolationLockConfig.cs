@@ -16,6 +16,7 @@ namespace IsolationLockMod
         public static LocString RemoveName = "Remove Isolation Lock";
         public static LocString RemoveTooltip = "Instantly remove this Isolation Lock";
         public static LocString FilterName = "Isolation Lock";
+        public static LocString FilterTooltip = "Deconstruct Isolation Locks only";
 
         public override BuildingDef CreateBuildingDef()
         {

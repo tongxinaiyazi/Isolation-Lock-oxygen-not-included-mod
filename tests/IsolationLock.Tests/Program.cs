@@ -26,10 +26,11 @@ internal static class Program
         Run("Food access covers edible candidates and active eating chores", FoodAccessCoversCandidatesAndActiveEatingChores);
         Run("Active binge eating targets are stopped", ActiveBingeEatingTargetsAreStopped);
         Run("Chinese localization matches config contract", ChineseLocalizationMatchesConfigContract);
+        Run("Deconstruction filter uses localized ONI keys", DeconstructionFilterUsesLocalizedOniKeys);
         Run("Concurrent readers see valid snapshots", ConcurrentReadersSeeValidSnapshots);
 
         Console.WriteLine(failures == 0
-            ? "All 17 IsolationLock tests passed."
+            ? "All 18 IsolationLock tests passed."
             : $"{failures} IsolationLock core test(s) failed.");
         return failures == 0 ? 0 : 1;
     }
@@ -213,6 +214,29 @@ internal static class Program
         }
 
         AssertFalse(chinese.Contains("IsolationLockMod.STRINGS", StringComparison.Ordinal));
+    }
+
+    private static void DeconstructionFilterUsesLocalizedOniKeys()
+    {
+        string config = File.ReadAllText(ProjectFile("src/IsolationLock/IsolationLockConfig.cs"));
+        string localization = File.ReadAllText(ProjectFile("src/IsolationLock/IsolationLockLocalization.cs"));
+        string english = File.ReadAllText(ProjectFile("mod/translations/en.po"));
+        string chinese = File.ReadAllText(ProjectFile("mod/translations/zh.po"));
+        string kleiChinese = File.ReadAllText(ProjectFile("mod/translations/zh_klei.po"));
+
+        AssertContains("public static LocString FilterTooltip", config);
+        AssertContains("STRINGS.UI.TOOLS.FILTERLAYERS.ISOLATIONLOCK.NAME", localization);
+        AssertContains("STRINGS.UI.TOOLS.FILTERLAYERS.ISOLATIONLOCK.TOOLTIP", localization);
+        AssertContains("IsolationLockConfig.FilterName", localization);
+        AssertContains("IsolationLockConfig.FilterTooltip", localization);
+
+        const string context = "IsolationLockMod.IsolationLockConfig.FilterTooltip";
+        AssertContains($"msgctxt \"{context}\"", english);
+        AssertContains("msgstr \"Deconstruct Isolation Locks only\"", english);
+        AssertContains($"msgctxt \"{context}\"", chinese);
+        AssertContains("msgstr \"仅拆除隔离锁\"", chinese);
+        AssertContains($"msgctxt \"{context}\"", kleiChinese);
+        AssertContains("msgstr \"仅拆除隔离锁\"", kleiChinese);
     }
 
     private static void AssertContains(string expected, string actual)
