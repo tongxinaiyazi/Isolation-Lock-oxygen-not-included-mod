@@ -86,6 +86,14 @@ namespace IsolationLockMod
             if (chore == null)
                 return false;
 
+            if (chore is EatChore)
+            {
+                RationMonitor.Instance rationMonitor = chore.gameObject.GetSMI<RationMonitor.Instance>();
+                Edible edible = rationMonitor == null ? null : rationMonitor.GetEdible();
+                if (edible != null && TargetIntersectsLockedCell(edible.gameObject))
+                    return true;
+            }
+
             FetchChore fetch = chore as FetchChore;
             if (fetch != null && fetch.fetchTarget != null && TargetIntersectsLockedCell(fetch.fetchTarget.gameObject))
                 return true;

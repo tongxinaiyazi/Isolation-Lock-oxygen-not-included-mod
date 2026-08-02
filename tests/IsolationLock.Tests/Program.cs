@@ -15,16 +15,20 @@ internal static class Program
         Run("Duplicant can continue escaping through a locked area", DuplicantCanContinueEscapingThroughLockedArea);
         Run("Non-duplicant can enter a locked cell", NonDuplicantCanEnterLockedCell);
         Run("Unlocked traversal remains allowed", UnlockedTraversalRemainsAllowed);
+        Run("Duplicant cannot use a target in a locked cell", DuplicantCannotUseLockedTarget);
+        Run("Non-duplicant can use a target in a locked cell", NonDuplicantCanUseLockedTarget);
+        Run("Duplicant can use an unlocked target", DuplicantCanUseUnlockedTarget);
         Run("Footprint intersection detects any locked cell", FootprintIntersectionDetectsAnyLockedCell);
         Run("Duplicate registration is reference counted", DuplicateRegistrationIsReferenceCounted);
         Run("Snapshot is sorted and independent", SnapshotIsSortedAndIndependent);
         Run("Asset source has independent symbols and grid offset", AssetSourceHasIndependentSymbolsAndGridOffset);
         Run("Building remains selectable", BuildingRemainsSelectable);
+        Run("Food access covers edible candidates and active eating chores", FoodAccessCoversCandidatesAndActiveEatingChores);
         Run("Chinese localization matches config contract", ChineseLocalizationMatchesConfigContract);
         Run("Concurrent readers see valid snapshots", ConcurrentReadersSeeValidSnapshots);
 
         Console.WriteLine(failures == 0
-            ? "All 12 IsolationLock tests passed."
+            ? "All 16 IsolationLock tests passed."
             : $"{failures} IsolationLock core test(s) failed.");
         return failures == 0 ? 0 : 1;
     }
@@ -62,6 +66,26 @@ internal static class Program
     {
         var locks = new LockCellSet();
         AssertTrue(IsolationRules.CanTraverse(true, 41, 42, locks.Contains));
+    }
+
+    private static void DuplicantCannotUseLockedTarget()
+    {
+        var locks = new LockCellSet();
+        locks.Register(42);
+        AssertFalse(IsolationRules.CanUseTarget(true, 42, locks.Contains));
+    }
+
+    private static void NonDuplicantCanUseLockedTarget()
+    {
+        var locks = new LockCellSet();
+        locks.Register(42);
+        AssertTrue(IsolationRules.CanUseTarget(false, 42, locks.Contains));
+    }
+
+    private static void DuplicantCanUseUnlockedTarget()
+    {
+        var locks = new LockCellSet();
+        AssertTrue(IsolationRules.CanUseTarget(true, 42, locks.Contains));
     }
 
     private static void FootprintIntersectionDetectsAnyLockedCell()
@@ -147,6 +171,18 @@ internal static class Program
     {
         string config = File.ReadAllText(ProjectFile("src/IsolationLock/IsolationLockConfig.cs"));
         AssertFalse(config.Contains("IsSelectable = false", StringComparison.Ordinal));
+    }
+
+    private static void FoodAccessCoversCandidatesAndActiveEatingChores()
+    {
+        string workPatches = File.ReadAllText(ProjectFile("src/IsolationLock/WorkPatches.cs"));
+        string registry = File.ReadAllText(ProjectFile("src/IsolationLock/IsolationLockRegistry.cs"));
+
+        AssertContains("nameof(FetchManager.IsFetchablePickup_Exclude)", workPatches);
+        AssertContains("typeof(Tag[])", workPatches);
+        AssertContains("destination.GetComponent<MinionIdentity>()", workPatches);
+        AssertContains("chore is EatChore", registry);
+        AssertContains("GetSMI<RationMonitor.Instance>()", registry);
     }
 
     private static void ChineseLocalizationMatchesConfigContract()

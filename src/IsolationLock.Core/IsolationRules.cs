@@ -17,6 +17,17 @@ public static class IsolationRules
         return !isDuplicant || !isLocked(toCell) || isLocked(fromCell);
     }
 
+    public static bool CanUseTarget(
+        bool isDuplicant,
+        int targetCell,
+        Func<int, bool> isLocked)
+    {
+        if (isLocked is null)
+            throw new ArgumentNullException(nameof(isLocked));
+
+        return !isDuplicant || !isLocked(targetCell);
+    }
+
     public static bool IntersectsLockedCells(
         IEnumerable<int> cells,
         Func<int, bool> isLocked)

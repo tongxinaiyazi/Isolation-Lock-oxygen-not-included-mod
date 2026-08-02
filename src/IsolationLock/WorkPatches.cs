@@ -1,4 +1,6 @@
 using HarmonyLib;
+using IsolationLockMod.Core;
+using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
@@ -83,6 +85,33 @@ namespace IsolationLockMod
 
             __result = false;
             return false;
+        }
+    }
+
+    [HarmonyPatch(
+        typeof(FetchManager),
+        nameof(FetchManager.IsFetchablePickup_Exclude),
+        typeof(KPrefabID),
+        typeof(Storage),
+        typeof(float),
+        typeof(HashSet<Tag>),
+        typeof(Tag[]),
+        typeof(Storage))]
+    internal static class FetchManagerIsFetchablePickupExcludePatch
+    {
+        private static void Postfix(
+            KPrefabID pickup_id,
+            Storage destination,
+            ref bool __result)
+        {
+            if (!__result || pickup_id == null || destination == null ||
+                destination.GetComponent<MinionIdentity>() == null)
+                return;
+
+            Pickupable pickupable = pickup_id.GetComponent<Pickupable>();
+            if (pickupable != null &&
+                !IsolationRules.CanUseTarget(true, pickupable.GetCell(), IsolationLockRegistry.IsLocked))
+                __result = false;
         }
     }
 }
